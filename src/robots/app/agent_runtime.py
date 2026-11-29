@@ -64,6 +64,7 @@ from robots.app.decide_jitter import (
     chat_decide_hold_s as _persona_chat_hold_s,
 )
 from robots.app.field_travel import FieldTravel
+from robots.app.heartbeat_phase import heartbeat_phase_offset_s
 from robots.app.host_commands import ChatRequest, HostChatCommands
 from robots.app.host_memory_factory import validate_summary_cache
 from robots.app.npc_planning_execution import NpcHostBinding
@@ -651,11 +652,9 @@ class ScheduledAgent:
         self.tick_seconds = tick_seconds
         self._heartbeat_min_s = heartbeat_min_s
         self._heartbeat_max_s = heartbeat_max_s
-        self._heartbeat_phase = (
-            heartbeat_phase
-            if heartbeat_phase is not None
-            else random.Random(f"heartbeat-phase:{entry.persona_id}").random()
-        )
+        # None = the persona seed owns the offset (the heartbeat_phase
+        # module); a number pins the fraction (the host's stratified spread).
+        self._heartbeat_phase: float | None = heartbeat_phase
         self._init_chat_admission_jitter(chat_decide_hold_s)
         self.rng = rng or random.Random()
         self._threaded = threaded
@@ -783,8 +782,20 @@ class ScheduledAgent:
 
         Arm after brain.start so a slow startup decide cannot consume the
         stagger before the loop starts. The offset is inside the configured
-        window, never an extra delay beyond its upper bound.
+        window, never an extra delay beyond its upper bound. Every connect
+        re-enters here - agent start AND transport rebuild (the host rebuild
+        path goes through connect) - so a mass rebuild re-applies each
+        persona's deterministic offset instead of re-arming the fleet
+        together (the leg-140 error-source read).
         """
+        first_delay_s = (
+            self._heartbeat_min_s
+            + self._heartbeat_phase * (self._heartbeat_max_s - self._heartbeat_min_s)
+            if self._heartbeat_phase is not None
+            else heartbeat_phase_offset_s(
+                self.persona.persona_id, self._heartbeat_min_s, self._heartbeat_max_s
+            )
+        )
         self.timers = TimerSet(
             self._tick_clock, random.Random(f"heartbeat:{self.persona.persona_id}")
         )
@@ -792,8 +803,7 @@ class ScheduledAgent:
             "idle_review",
             self._heartbeat_min_s,
             self._heartbeat_max_s,
-            first_delay_s=self._heartbeat_min_s
-            + self._heartbeat_phase * (self._heartbeat_max_s - self._heartbeat_min_s),
+            first_delay_s=first_delay_s,
         )
 
     def disconnect(self) -> None:
