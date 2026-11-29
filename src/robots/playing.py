@@ -25,6 +25,7 @@ from robots.adapters.playing_backends import (
 from robots.adapters.skill_knowledge import load_skill_knowledge
 from robots.app import agent_runtime, command_poller
 from robots.app.agent_runtime import AgentHost, ManifestEntry, PersonaClock
+from robots.app.decide_jitter import DecideAdmissionTap, TappedDecision
 from robots.app.planning_brain import PlannedBrain
 from robots.app.playing_runtime import ObservedMobDatabase, PlayingClient
 from robots.domain.planning import PlanningIdentity
@@ -201,7 +202,12 @@ def build_host(args: argparse.Namespace) -> AgentHost:
         chat = make_local_chat(args.chat_url)
     else:
         chat = make_private_chat(args.chat_url)
-    decision = make_private_decision(args.decision_url)
+    # Decide-admission tap (decide-error-probe verdict (b)): the receipt's
+    # per-second burst histogram. One shared PlayingDecision serves the whole
+    # fleet, so one tapped subclass counts every production admission while
+    # staying a PlayingDecision for provider wiring.
+    decide_admissions = DecideAdmissionTap()
+    decision = TappedDecision(make_private_decision(args.decision_url), decide_admissions)
 
     # e2e-45: the population runners override the runtime's default client
     # factory, so the wallet seed must ride THIS factory -- the seed-aware
@@ -251,6 +257,7 @@ def build_host(args: argparse.Namespace) -> AgentHost:
         population_file=getattr(args, "population_file", None),
         seed_zeny_by_persona=seed_zeny_by_persona or None,
         trace_dir=getattr(args, "trace_dir", None),
+        decide_admission_tap=decide_admissions,
         brain_factory=(
             (
                 lambda persona, entry, memory: PlannedBrain(

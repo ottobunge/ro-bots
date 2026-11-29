@@ -88,6 +88,14 @@ def _sample(
 ) -> dict[str, object]:
     """Cached, passive close sample: never drains producers or observes native state."""
     row: dict[str, object] = {"t": round(now - started, 1)}
+    # Decide-tick jitter readout (decide-error-probe verdict (b)): each sample
+    # drains the admissions since the previous one, so the samples together
+    # are the window's per-second decide-admission histogram.
+    tap = getattr(host, "decide_admissions", None)
+    if tap is not None:
+        row["decide_admissions_per_s"] = {
+            str(second): count for second, count in sorted(tap.drain_histogram().items())
+        }
     summary_parts: list[str] = []
     for pid, agent in host.agents.items():
         brain = getattr(agent, "brain", None)
