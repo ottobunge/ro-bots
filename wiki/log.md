@@ -17139,3 +17139,14 @@ the merchant-drive pulled agents off combat this window. Transport churn 29 even
 after 20:39), online floor 28/29. Seed rebased to the per-char readback (29 chars, 5,971) in the same commit.
 Verdict: `run/reviews/leg140-verdict.md`. Next: leg-141 with the corrected duration law (close-write streak
 restarts); decide-error probe rerun with per-source admission taps before any second jitter fix.
+
+### 2026-11-29 late — LEG-140 error-source analysis: the decide-error class is 100% HEARTBEAT-sourced
+
+`.work/leg140_error_source.py` over the leg-140 traces: all 51 error decides have NO event within 15 s
+before them (heartbeat/none = 100.0% of errors, 8.2% of all decides; in-class rate 14.5%; chat-held and
+world-event lanes ZERO errors). The chat jitter (0528b423) works; the heartbeat lane (30-75 s, untouched
+by design) re-syncs its phases at mass login and at the 29 transport rebuilds (error timestamps cluster
+19:01-19:13 window-start and 19:57/20:08-20:12 post-rebuild), colliding at ~0.76 s/request service until
+the 15 s deadline clips the FIFO tail. FIX SHAPE: persona-seeded heartbeat phase offset at agent start
+AND transport rebuild (within the existing 30-75 s band) — slice dispatched on `t3/heartbeat-phase`
+(SOL, worktree, TDD); leg-141 validates live, bar error share <0.5%. Analysis: `run/reviews/leg140-error-source.md`.
