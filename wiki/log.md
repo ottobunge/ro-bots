@@ -17115,3 +17115,27 @@ Base `bccface9` (the probe commit; worktree, branch `t3/decide-jitter`, never me
 - **TDD:** RED first (module absent -> collection failure), then GREEN: 15 new tests in `tests/test_decide_jitter.py` — determinism, bounds (hold < spread <= HEARTBEAT_MIN_S: the jitter never widens the existing cadence envelope), fleet spread, two agents admitting the same broadcast at different instants, FIFO, public-vs-party-vs-combat classification, tap histogram/drain, host seeding, receipt sample field, deadline pin, fail-closed spread validation. Pre-existing instant-reply contracts (chat->decide in one tick) keep their pins: `memory_host` opts its hosts to `chat_decide_hold_s=0.0` explicitly; injected decision factories pass through the host untouched.
 - **Full gate** `nix develop -c task --dir . check` exit 0: **8,028 passed + 65 subtests, 1 skipped, coverage 95.96%** (black/bandit/xenon/pylint-dup/mypy/ruff/vulture all clean). Worktree artifacts cleared per the recipe (rathena submodule cloned from the parent checkout at the pinned sha + `config.log` sha-verified copy + iro-db binaries). No population runner, Docker operation, service operation or live probe was performed; no merge; `spikes/` untouched.
 - **leg-140 (tonight 20:00–21:30) reads:** decide error share << 1% vs the 0.64->1.01->1.03 trend (bar < 0.5% with capped 0); receipt `decide_admissions_per_s` — chat-storm buckets should show admissions spread across ~12 s instead of 29-deep instant walls. If a burst still queues, the histogram names the admission shape directly.
+
+## 2026-11-29 — LEG-140 VERDICT: 2/5 — jitter NOT validated; close-write broken by a coordinator launch defect
+
+Window Sun 20:00-21:30 Madrid (19:00-20:30 UTC), all 29, main `0528b423` (decide-tick jitter), launch 19:39:45,
+preflight green (DECIDE-OK 0.48 s, :8092 200), pre-window DB fleet 5,542 exact / PM14 1,111z.
+**RECEIPT LOST / close-write streak ends at 16 (launch defect, coordinator's):** the unit SIGTERMed at
+21:29:45 (`RuntimeMaxSec 6600` from 19:39:45), 15 s BEFORE the 21:30 close instant, and `--duration 6300`
+had already ended the runner's main loop at 21:24:45. Root cause: leg-139's duration numbers were carried
+instead of computing the LAUNCH-TIMING LAW values for the actual launch instant (`duration = close - launch
++ 300` = 6900 here; `RuntimeMaxSec = duration + 300` = 7200). Readout reconstructed from traces + DB + log
+(`.work/leg140_readout.py`; exp = swing_observation 0x00B0 exp events, parameter 1 = SP_BASEEXP / 2 =
+SP_JOBEXP per rathena/src/map/map.hpp:499, delta last-first — the values are cumulative snapshots).
+**BARS:** (1) jitter FAIL — error share 1.20% (4,264 decides / 51 errors, class "real inference request
+failed"; trend 1.01 -> 1.03 -> 1.20; the fix is live in the decide path but the class persists — the sync
+source is NOT only public chat; heartbeat + merchant-trip bursts are candidates; next = re-run the
+decide-error probe with per-source admission instrumentation). (2) kills NOT BARED (receipt lost; fleet
+base-exp delta 123 / job 68, 17 killers, ~8 Poring-equivalents — thin regardless). (3) BOTH-ARM PASS
+19atk/16sell (248 Attack actions; 20 zenylog sell rows / 16 chars). (4) close-write FAIL (streak 16, ends).
+(5) knife FAIL — PM14 1,116z (+5 passive, 134 short, no purchase; purchaser-pooling stays with Otto).
+**ECONOMY HEADLINE: fleet 5,542 -> 5,971 (+429, best single-window haul ever; 20 sell rows / 16 sellers)** —
+the merchant-drive pulled agents off combat this window. Transport churn 29 events (all rebuilt; drip frozen
+after 20:39), online floor 28/29. Seed rebased to the per-char readback (29 chars, 5,971) in the same commit.
+Verdict: `run/reviews/leg140-verdict.md`. Next: leg-141 with the corrected duration law (close-write streak
+restarts); decide-error probe rerun with per-source admission taps before any second jitter fix.
