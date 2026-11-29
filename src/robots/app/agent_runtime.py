@@ -56,6 +56,13 @@ from robots.adapters.native_vitals import (
 from robots.adapters.playing_backends import PlayingBackendError
 from robots.adapters.worldfeed_server import create_app
 from robots.app.brain import EventDrivenBrain, TickResult
+from robots.app.decide_jitter import (
+    DecideAdmissionTap,
+    chat_event_hold_s,
+)
+from robots.app.decide_jitter import (
+    chat_decide_hold_s as _persona_chat_hold_s,
+)
 from robots.app.field_travel import FieldTravel
 from robots.app.host_commands import ChatRequest, HostChatCommands
 from robots.app.host_memory_factory import validate_summary_cache
@@ -604,6 +611,7 @@ class ScheduledAgent:
         heartbeat_min_s: float = HEARTBEAT_MIN_S,
         heartbeat_max_s: float = HEARTBEAT_MAX_S,
         heartbeat_phase: float | None = None,
+        chat_decide_hold_s: float | None = None,
         rng: random.Random | None = None,
         threaded: bool = True,
         telemetry_wait_s: float = 5.0,
@@ -648,6 +656,7 @@ class ScheduledAgent:
             if heartbeat_phase is not None
             else random.Random(f"heartbeat-phase:{entry.persona_id}").random()
         )
+        self._init_chat_admission_jitter(chat_decide_hold_s)
         self.rng = rng or random.Random()
         self._threaded = threaded
         self.wants = wants
@@ -690,6 +699,7 @@ class ScheduledAgent:
             self._session_ticks = 0
             self._chat_seen = 0
             self._party_chat_seen = 0
+            self._held_chat_events: list[tuple[float, Any]] = []
             if self.brain is not None:
                 try:
                     result = self._start_brain()
@@ -729,6 +739,44 @@ class ScheduledAgent:
             return False
         logger.info("agent %s online as %s", self.persona.persona_id, self.entry.char_name)
         return True
+
+    def _init_chat_admission_jitter(self, hold_s: float | None) -> None:
+        """Decide-tick jitter state (decide-error-probe verdict (b)).
+
+        A public chat broadcast reaches every map-mate in the same instant
+        and each ungated ChatHeard decides immediately - the fleet-
+        synchronized admission burst that queues at the 15 s deadline. The
+        population host seeds each agent's deterministic persona hold here
+        (chat_decide_hold_s, the same persona-seed pattern as the heartbeat
+        phase); a standalone agent has no fleet to collide with and keeps
+        instant delivery.
+        """
+        self._chat_decide_hold_s = 0.0 if hold_s is None else float(hold_s)
+        self._held_chat_events = []
+
+    def _collect_deliverable_events(self, now: float) -> tuple[Any, ...]:
+        """Drain the client and release due holds; holds wait, the rest goes now.
+
+        Due chat holds deliver first (the oldest line wins), fresh non-chat
+        events deliver immediately, and a fresh public chat waits for this
+        agent's persona offset. The offset is constant per agent, so
+        arrival order is never reordered.
+        """
+        ready: list[Any] = []
+        held: list[tuple[float, Any]] = []
+        for release_at, pending in self._held_chat_events:
+            if release_at <= now:
+                ready.append(pending)
+            else:
+                held.append((release_at, pending))
+        for event in self._drain_events():
+            hold = chat_event_hold_s(event, self._chat_decide_hold_s)
+            if hold > 0.0:
+                held.append((now + hold, event))
+            else:
+                ready.append(event)
+        self._held_chat_events = held
+        return tuple(ready)
 
     def _start_heartbeat(self) -> None:
         """Stable persona phase on every connect; independent per-tick drift.
@@ -1105,7 +1153,7 @@ class ScheduledAgent:
         self.tick_count += 1
         self._session_ticks += 1
         self._trace_state_tick(state)
-        for event in self._drain_events():
+        for event in self._collect_deliverable_events(self._tick_clock.monotonic()):
             self.deliver_event(state, event)
         self._observe_humans(state)
         timers = self.timers
@@ -1783,8 +1831,14 @@ class AgentHost:
             Callable[[SocietyPersona, ManifestEntry, Memory], PlannedBrain] | None
         ) = None,
         trace_dir: str | Path | None = None,
+        decide_admission_tap: DecideAdmissionTap | None = None,
+        chat_decide_hold_s: float | None = None,
     ) -> None:
         validate_summary_cache(memory_root, summary_cache_world, summary_cache_policy)
+        self._init_decide_admissions(decide_admission_tap)
+        # None seeds each agent's deterministic persona hold (decide-tick
+        # jitter); a number pins every agent (tests, instant-chat hosts).
+        self._chat_decide_hold_s = chat_decide_hold_s
         self.roster = roster
         self.clock = clock or PersonaClock()
         self.rng = rng or random.Random()
@@ -1839,6 +1893,22 @@ class AgentHost:
         self.commands = HostChatCommands(self.agents)
         for agent in self.agents.values():
             agent.commands = self.commands
+
+    def _chat_hold_for(self, persona_id: str) -> float:
+        """This persona's chat-admission hold: the host override, else the
+        deterministic persona offset (decide-tick jitter seeding)."""
+        if self._chat_decide_hold_s is not None:
+            return float(self._chat_decide_hold_s)
+        return _persona_chat_hold_s(persona_id)
+
+    def _init_decide_admissions(self, tap: DecideAdmissionTap | None) -> None:
+        """The decide-admission histogram (decide-error-probe verdict (b)).
+
+        Every real inference admission lands here, per second, for the
+        receipt's burst readout. build_host injects its own so the shared
+        PlannedBrain decision model is wrapped before the host exists.
+        """
+        self.decide_admissions = DecideAdmissionTap() if tap is None else tap
 
     def _populate_agents(self, max_agents: int) -> None:
         persona_ids = sorted(pid for pid in self.manifest if pid in self.roster.personas)
@@ -1957,6 +2027,7 @@ class AgentHost:
                 heartbeat_min_s=self._heartbeat_range[0],
                 heartbeat_max_s=self._heartbeat_range[1],
                 heartbeat_phase=self._heartbeat_phases[persona.persona_id],
+                chat_decide_hold_s=self._chat_hold_for(persona.persona_id),
                 rng=random.Random(self.rng.getrandbits(64)),
                 wants=wants,
                 human_observer=human_observer,

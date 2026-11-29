@@ -41,6 +41,10 @@ def memory_host(tmp_path: Path, **kwargs: Any) -> AgentHost:
         chat_generator=StaticChatGenerator(),
         client_factory=FakeGameClient,
         run_worldfeed=False,
+        # These tests pin the chat->decide causal chain within one tick;
+        # the decide-tick jitter's per-persona hold is a production host
+        # behavior pinned in tests/test_decide_jitter.py.
+        chat_decide_hold_s=0.0,
         **kwargs,
     )
 
