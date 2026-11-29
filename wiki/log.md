@@ -17150,3 +17150,38 @@ by design) re-syncs its phases at mass login and at the 29 transport rebuilds (e
 the 15 s deadline clips the FIFO tail. FIX SHAPE: persona-seeded heartbeat phase offset at agent start
 AND transport rebuild (within the existing 30-75 s band) — slice dispatched on `t3/heartbeat-phase`
 (SOL, worktree, TDD); leg-141 validates live, bar error share <0.5%. Analysis: `run/reviews/leg140-error-source.md`.
+
+
+## 2026-11-29 late — heartbeat phase offset: the (re)start law pinned on the shared persona seed (t3/heartbeat-phase)
+
+Base `764baace` (leg-141 staging commit; worktree, branch `t3/heartbeat-phase`, never merged — coordinator merges).
+Per `run/reviews/leg140-error-source.md`: all 51 leg-140 decide errors are heartbeat-lane (no event within 15 s;
+in-class 14.5%), clustered at the window-start mass login and again after the 29 transport rebuilds — a mass
+(re)arm re-arms the fleet inside the same 30-75 s band and the decides collide at the shared FIFO queue until the
+15.0 s client deadline clips the tail. Fix shape: persona-seeded deterministic phase offset on the heartbeat timer
+AT AGENT START and AT TRANSPORT REBUILD, inside the existing band; chat hold lane untouched.
+
+- **What existed vs what landed:** the 2026-11-16 anti-phase first fire (a3116ae9) already re-applied a stable
+  per-persona offset on every connect (rebuilds re-enter through `connect()` -> `_start_heartbeat()`), and the host
+  stratifies fleet phases (`(rank+0.5)/N` over sha256-ordered persona ids). This slice hardens the law into one
+  shared, persona-id-pure seam so it cannot regress: new `src/robots/app/heartbeat_phase.py`
+  (`phase_fraction` + `heartbeat_phase_offset_s`, seed `heartbeat-phase:<persona_id>` — the decide_jitter
+  discipline), and `ScheduledAgent` now defers to it whenever no phase was injected (the host-injected stratified
+  spread still wins). The offset stays inside the configured band, validation fails closed, and the offset is a
+  pure function of the persona id — the clock, host and roster composition are not inputs.
+- **Tests (RED first: module absent -> collection failure, the decide-jitter precedent):** 9 new tests in
+  `tests/test_heartbeat_phase_offset.py` — determinism per persona id, all roster personas get DISTINCT offsets,
+  band containment across three bands, fail-closed validation (empty persona, bool/NaN/inf bounds, inverted/zero
+  band), the leg-140 failure mode itself (two agents rebuilt at the same instant through the REAL
+  `prepare_transport_rebuild` path get different next-heartbeat offsets), rebuild determinism (rebuild twice at
+  different instants -> the same persona offset, never a bare uniform re-arm), and the chat jitter lane pinned
+  byte-for-byte (12.0 s spread, `decide-jitter:` seed values, public-only classification unchanged).
+- **Chat lane untouched:** no change to `decide_jitter.py`, chat holds, or the 15.0 s decide deadline; the new
+  module shares no state with the chat lane (only the seed discipline).
+- **Gate:** `nix develop -c task --dir . check` exit 0: **8,042 passed + 65 subtests, 1 skipped, coverage 95.97%**
+  (black/ruff/vulture/bandit/xenon/pylint-dup/mypy all clean). Worktree artifacts stay untracked and are cleared
+  after push: rathena submodule clone at pinned `e985006` from the parent checkout, `config.log` sha-verified
+  copy, and the git-ignored iRO corpus binaries (`iro-db.db`, `items.jsonl`, `monsters.jsonl`) copied from the
+  shared checkout — without them `TestMobSpawns::test_maps_with_counts` fails on an empty corpus (the other
+  corpus assertions pass vacuously, so ONE test named the gap). First gate run failed only on that test.
+- **leg-141 (Mon [[0,9.0,10.5]] all 29) validates live; bar: decide error share < 0.5%.**
