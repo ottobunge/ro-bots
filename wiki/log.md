@@ -17216,3 +17216,19 @@ Transport churn HEAVIER than any prior leg: every agent rebuilt 5-17x (~305 atte
 26,080 / 0 errors. Launch morning also fixed the seed-format defect (leg-140 rebase had metadata-wrapped
 seed-zeny.json; loader wants the flat persona->int map — `665bff24`; this commit's rebase re-maps names
 -> persona ids). Economy +132 (fleet 5,971 -> 6,103). Verdict: `run/reviews/leg141-verdict.md`.
+
+## 2026-11-30 evening — leg-142 verdict (1/4): stagger NOT validated; error class RECLASSIFIED server-side
+
+Window Mon 20:00-21.5 Madrid all 29 (launch 19:44:02, computed 6658s, receipt-142 = close-write 18th).
+Bar <0.5% whole-window FAILED: 1.53% (4,041/62) on a WARM backend vs pre-stagger warm 1.20% (leg-140) — the
+heartbeat phase stagger (53aa3b2d) moved nothing. Three decisive readings: 62/62 errors still heartbeat-lane
+(no chat/world event <=15s prior); error histogram = six INTACT bursts (12/7/8/10/11/14 per 5-min bucket)
+across the whole window incl. min 75-80 warm phase, zero between bursts; three legs of arrival shaping
+(jitter 0528b423 + stagger) left the share unchanged. RECLASSIFIED as the stall-wave class (wiki/reference):
+server-side decide wedges, a wave times out together, clears; load-insensitive, NOT fixable client-side.
+LAW APPLIED: stop client-side shaping slices. Named-next: server-side :8091 slot/queue inspection during a
+live window (Otto's call; shared-server hard rule respected — read-only probes only). Economy: fleet
+6,103->6,307 (+204); BOTH-ARM floor met (20 attackers/190 attacks, 10 sellers/16 rows); combat thin (11
+killers, 76 base exp ~5 kill-equivalents). Knife FAIL: PM14 1,123z unchanged (127 short; purchaser-pooling
+still awaiting Otto). Seed rebased to 6,307 (29 chars, persona-keyed). Verdict:
+run/reviews/leg142-verdict.md.
