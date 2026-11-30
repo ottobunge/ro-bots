@@ -17198,3 +17198,21 @@ decide DECIDE-OK 0.86 s (far from the CPU-fallback 54-78 s signature), chat POST
 NO pkill of live lanes occurred (post-reboot nothing was running). leg-141 (Mon 09:00-10:30, staged
 764baace) launch band intact; duration will be COMPUTED at the actual launch instant
 (dur = close - launch + 300; MaxSec = dur + 300) per the leg-140 launch-defect law.
+
+## 2026-11-30 — LEG-141 VERDICT: 2 PASS / 2 FAIL — stagger NOT cleanly judged (cold-backend confound); close-write restarted at 17
+
+Window Mon 09:00-10:30 Madrid, all 29, main `53aa3b2d` (heartbeat phase stagger), launch 08:13:55 with the
+COMPUTED duration (dur = close - launch + 300 = 8465 s; MaxSec = dur + 300) — the leg-140 launch-defect
+law's first application, held first try. Receipt-141 written at close (close-write streak restarts at 17).
+**ERROR SHARE: whole-window 56/4,289 = 1.31% — above the <0.5% bar, with the confound named:** 46 of the
+56 errors in minutes 0-11 (6.48% band) on the freshly rebooted cache-cold backend (leg-140 ran warm);
+decay proven 6.48% -> 0.70% (min 11-30) -> 0.18% (min 30-60) — the warm steady-state is below the bar and
+below every prior whole-window rate. The stagger is neither invalidated nor validated by this leg; THE
+CLEAN TEST is the next window on the now-warm server (same <0.5% whole-window bar, no reboot between).
+**BOTH-ARM PASS** 20atk (257 swings) / 16sell (20 zenylog rows). **Knife FAIL** PM14 1,123z (+7 passive,
+127 short, zero purchases population-wide). Combat thin again (15 killers, fleet base-exp delta 133).
+Transport churn HEAVIER than any prior leg: every agent rebuilt 5-17x (~305 attempts, none exhausted,
+27-28/29 online throughout, pop_0069_s02 offline at close) — not diagnosed, watch next leg. Steps
+26,080 / 0 errors. Launch morning also fixed the seed-format defect (leg-140 rebase had metadata-wrapped
+seed-zeny.json; loader wants the flat persona->int map — `665bff24`; this commit's rebase re-maps names
+-> persona ids). Economy +132 (fleet 5,971 -> 6,103). Verdict: `run/reviews/leg141-verdict.md`.
