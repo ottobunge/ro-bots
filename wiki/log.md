@@ -17232,3 +17232,22 @@ live window (Otto's call; shared-server hard rule respected — read-only probes
 killers, 76 base exp ~5 kill-equivalents). Knife FAIL: PM14 1,123z unchanged (127 short; purchaser-pooling
 still awaiting Otto). Seed rebased to 6,307 (29 chars, persona-keyed). Verdict:
 run/reviews/leg142-verdict.md.
+
+## 2026-11-30 late — operator-side state discovered + leg-143 staged (Tue 09:00-10.5)
+
+TWO BACKLOG ITEMS RESOLVED WITHOUT A SLICE, discovered at the 22:14 wake:
+(1) **e2e picklog ALREADY ARMED** (log_athena.conf sql_logs: yes / enable_logs: 0xFFF, 644) — backlog (b)
+done; and it was LIVE during leg-142: window-scoped picklog = 29 M (monster drops) / **20 P (pickups)** /
+27 S (sells). The drop->pickup->sell hop now has decisive per-window ground truth (the prompt-era "picklog
+cannot arbitrate" state is gone).
+(2) **prt_in release LIVE-VALIDATED in real windows** — backlog (c) resolved, no reset leg needed: all three
+formerly-trapped chars are field-side now (char table: xXLunasongXx / NyxSong / PipinWalker all prt_fild08
+(170,375)); traces prove NyxSong released from prt_in twice in leg-142 (19:01, 19:13->19:22) then crossed to
+prt_fild08 19:29; PipinWalker prontera->prt_fild08 20:16; xXLunasongXx 19:05 + 19:28. The reachability fix
+(02657775) transits agents freely in production.
+
+LEG-143 staged `schedule-leg143.json` [[1,9.0,10.5]] all 29 (Tue 2026-12-01 09:00-10:30 Madrid; launch mine
+~08:4x, computed-duration law). BARS: (1) per-window picklog chain P>0 AND S>0 (decisive economy evidence);
+(2) close-write 19th; (3) knife watch PM14 (1,123z; purchaser-pooling still awaiting Otto); (4) decide error
+share reported as SECONDARY ONLY — the lane is server-side stall-wave, awaiting Otto's :8091 inspection call
+(no client-side bar). Fleet seed 6,307.
