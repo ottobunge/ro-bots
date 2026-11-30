@@ -17185,3 +17185,16 @@ AT AGENT START and AT TRANSPORT REBUILD, inside the existing band; chat hold lan
   shared checkout — without them `TestMobSpawns::test_maps_with_counts` fails on an empty corpus (the other
   corpus assertions pass vacuously, so ONE test named the gap). First gate run failed only on that test.
 - **leg-141 (Mon [[0,9.0,10.5]] all 29) validates live; bar: decide error share < 0.5%.**
+
+### 2026-11-30 07:4x — post-reboot backend restore (weekly Monday reboot pattern confirmed)
+
+heavengraph rebooted 06:59 (third consecutive Monday ~07:00 reboot: Nov 16, 23, 30 — Otto's maintenance
+rhythm); both llama-servers died with it (they are processes, not units): :8091/:8092 both 000 at 07:41,
+GPUs wiped but healthy (168/1 MiB, no Unknown Error — the REBOOT case, not the GPU wedge). Restored per
+ro-bots-population-leg skill references/heavengraph-relaunch.md post-reboot procedure: read the LIVE
+serve.sh (Flash F16 :8091 GPU0 / Qwen3-30B :8092 GPU1 unchanged), launched it stock remote-detached
+(scp'd launcher, 07:44), both /healths 200 by 07:47, GPU placement verified (18.8/25 GiB), real-shape
+decide DECIDE-OK 0.86 s (far from the CPU-fallback 54-78 s signature), chat POST answering 07:48.
+NO pkill of live lanes occurred (post-reboot nothing was running). leg-141 (Mon 09:00-10:30, staged
+764baace) launch band intact; duration will be COMPUTED at the actual launch instant
+(dur = close - launch + 300; MaxSec = dur + 300) per the leg-140 launch-defect law.
