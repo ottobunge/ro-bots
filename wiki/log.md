@@ -17255,3 +17255,17 @@ share reported as SECONDARY ONLY — the lane is server-side stall-wave, awaitin
 ## 2026-12-01 — leg-143 seed format repaired before launch
 
 The leg-142 rebase wrote `seed-zeny.json` as a metadata wrapper (`fleet_total`, `leg`, `zeny`), but `robots.playing.load_seed_zeny` requires a flat `{persona_id: integer_balance}` map. The production loader failed with `TypeError` on the nested dict. Flattened only the format, preserving all 29 per-persona balances exactly from the previous commit; verified loader output has 29 roster-matching keys and sums to the unchanged 6,307z. Future seed writers must call the production loader on their staged output before commit or launch; `tests/test_population_zeny_seed.py` now enforces loader compatibility and roster identity in the normal test gate (focused pytest, ruff, and black all passed). This is a preflight repair, not a leg-143 live result. The separate leg-142 picklog P and S counts show pickups and sales in-window but do not, without item/character/time correlation, prove a same-item drop-to-sale chain.
+
+## 2026-12-01 morning — leg-143 verdict (3/4): picklog chain DECISIVE
+
+Window Tue 09:00-10.5 Madrid all 29 (launch 08:46:07, computed 6533s, receipt-143 =
+close-write 19th). BAR 1 PASS (decisive): per-window picklog = 22 M / 20 P / 18 S —
+the drop->pickup->sell chain now has per-window ground truth (leg-37-era blind spot
+closed). Economy: fleet 6,307->6,565 (+258); 12 zenylog sells / 9 sellers; BOTH-ARM
+19atk/91 attacks. Knife FAIL third leg: PM14 1,123z unchanged (purchaser-pooling
+AWAITING OTTO). Decide share 2.08% secondary (server-side stall-wave lane, awaiting
+Otto's :8091 inspection; no client-side action per law). Anomaly named-unsliced:
+trace exp ledger returned base +15 / job -191 (impossible; malformed snapshot
+mixing) — picklog M=22 is authoritative for kills; the ledger tool needs a
+negative-delta sanity gate. Seed rebased 6,565 (29 chars). Verdict:
+run/reviews/leg143-verdict.md.
