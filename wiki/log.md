@@ -17285,3 +17285,15 @@ again (economy sustaining per-window); (2) close-write 20th; (3) knife watch PM1
 Baseline seed 6,565. NOTE: main lane has an in-flight seed-gate slice (playing.py
 + test_population_zeny_seed.py, uncommitted) — runner uses the committed schedule
 file, unaffected.
+
+## 2026-12-01 evening — leg-144 verdict (2/3): picklog chain REPRODUCING; close-write 20th
+
+Window Tue 20:00-21.5 Madrid all 29 (launch 19:17:58 early per launch-now law,
+computed 8222s, receipt-144 = close-write 20th). BAR PASS 2nd consecutive: per-window
+picklog = 28 M / 18 P / 18->16 S — the drop->pickup->sell chain now REPRODUCES
+(legs 143+144 both decisive). Economy: fleet 6,565->6,688 (+123); 11 zenylog sells /
+7 sellers; BOTH-ARM 8atk/170 attacks. Knife FAIL 4th leg: PM14 1,123z unchanged
+(purchaser-pooling AWAITING OTTO — the only blocker on knife->equip). Decide 1.93%
+secondary (server-side stall-wave lane, :8091 inspection awaits Otto). Sustained
+multi-window evidence now 13 validated windows across 6 days (legs 104-144 chain).
+Seed rebased 6,688 (29 chars). Verdict: run/reviews/leg144-verdict.md.
