@@ -17269,3 +17269,13 @@ trace exp ledger returned base +15 / job -191 (impossible; malformed snapshot
 mixing) — picklog M=22 is authoritative for kills; the ledger tool needs a
 negative-delta sanity gate. Seed rebased 6,565 (29 chars). Verdict:
 run/reviews/leg143-verdict.md.
+
+## 2026-12-01 noon — leg-144 staged (Tue evening)
+
+schedule-leg144.json [[1,20.0,21.5]] all 29 (Tue 2026-12-01 20:00-21:30 Madrid;
+launch mine ~19:4x, computed-duration law). BARS: (1) picklog chain P>0 AND S>0
+again (economy sustaining per-window); (2) close-write 20th; (3) knife watch PM14
+(purchaser-pooling still Otto's call); (4) decide share secondary only.
+Baseline seed 6,565. NOTE: main lane has an in-flight seed-gate slice (playing.py
++ test_population_zeny_seed.py, uncommitted) — runner uses the committed schedule
+file, unaffected.
