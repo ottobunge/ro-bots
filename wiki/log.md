@@ -17297,3 +17297,9 @@ picklog = 28 M / 18 P / 18->16 S — the drop->pickup->sell chain now REPRODUCES
 secondary (server-side stall-wave lane, :8091 inspection awaits Otto). Sustained
 multi-window evidence now 13 validated windows across 6 days (legs 104-144 chain).
 Seed rebased 6,688 (29 chars). Verdict: run/reviews/leg144-verdict.md.
+
+## 2026-12-01 late — leg-144 seed and evidence correction
+
+The leg-144 rebase again wrote a metadata-wrapped seed, despite the flat-writer test; the strict fallback loader added before this leg can read it, but the tracked canonical-file test fails until the writer emits a flat map. Read-only char-table comparison matched all 29 wrapped balances at 6,688z. Restored only the canonical shape; the six seed-loader tests passed and no balance, runner, or backend changed. The producer must run the tracked-file test AFTER every rebase, not merely before the leg.
+
+Amended the verdict's interpretation without changing its 2/3 score, DB totals, or receipt: P=18 and S=16 show two consecutive windows of pickup/sale activity, not a linked same-item chain. M=28 are logged monster drops, not kills. The server-only timeout and purchaser-pooling-as-sole-knife-blocker claims also need, respectively, during-wave server telemetry and PM14's own sale-funnel trace; neither follows from the aggregate counters alone.
