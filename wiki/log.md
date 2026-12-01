@@ -17303,3 +17303,11 @@ Seed rebased 6,688 (29 chars). Verdict: run/reviews/leg144-verdict.md.
 The leg-144 rebase again wrote a metadata-wrapped seed, despite the flat-writer test; the strict fallback loader added before this leg can read it, but the tracked canonical-file test fails until the writer emits a flat map. Read-only char-table comparison matched all 29 wrapped balances at 6,688z. Restored only the canonical shape; the six seed-loader tests passed and no balance, runner, or backend changed. The producer must run the tracked-file test AFTER every rebase, not merely before the leg.
 
 Amended the verdict's interpretation without changing its 2/3 score, DB totals, or receipt: P=18 and S=16 show two consecutive windows of pickup/sale activity, not a linked same-item chain. M=28 are logged monster drops, not kills. The server-only timeout and purchaser-pooling-as-sole-knife-blocker claims also need, respectively, during-wave server telemetry and PM14's own sale-funnel trace; neither follows from the aggregate counters alone.
+
+## 2026-12-01 late — leg-145 staged (Wed morning)
+
+schedule-leg145.json [[2,9.0,10.5]] all 29 (Wed 2026-12-02 09:00-10:30 Madrid;
+launch mine ~08:4x, computed-duration law). BARS: (1) picklog chain P>0 AND S>0
+(third consecutive decisive window); (2) close-write 21st; (3) knife watch PM14
+(purchaser-pooling still Otto's call); (4) decide share secondary only.
+Baseline seed 6,688.
