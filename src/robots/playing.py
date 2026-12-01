@@ -154,10 +154,27 @@ def load_seed_zeny(path: Path | None) -> dict[str, int] | None:
 
     The shepherd writes it from the fixture DB's char.zeny readback before
     launch (e2e-43: the map server sends SP_ZENY on changes only, so the
-    login wallet must be seeded). None keeps today's unseeded behavior."""
+    login wallet must be seeded). None keeps today's unseeded behavior.
+    Also accept a legacy readout wrapper with a checked fleet total; writers
+    should continue to emit the flat mapping.
+    """
     if path is None:
         return None
     raw = json.loads(path.read_text())
+    if "zeny" in raw:
+        if (
+            set(raw) != {"fleet_total", "leg", "zeny"}
+            or type(raw["fleet_total"]) is not int
+            or type(raw["leg"]) is not int
+            or not isinstance(raw["zeny"], dict)
+        ):
+            message = "invalid wrapped zeny seed"
+            raise ValueError(message)
+        balances = {str(persona): int(balance) for persona, balance in raw["zeny"].items()}
+        if sum(balances.values()) != raw["fleet_total"]:
+            message = "zeny seed fleet total does not match balances"
+            raise ValueError(message)
+        return balances
     return {str(persona): int(balance) for persona, balance in raw.items()}
 
 

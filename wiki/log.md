@@ -17270,6 +17270,12 @@ mixing) — picklog M=22 is authoritative for kills; the ledger tool needs a
 negative-delta sanity gate. Seed rebased 6,565 (29 chars). Verdict:
 run/reviews/leg143-verdict.md.
 
+## 2026-12-01 midday — leg-143 evidence correction and recurrent seed hardening
+
+The 10:47 verdict again rebased `seed-zeny.json` into a metadata wrapper despite the flat-file regression test added overnight; that test was not run after this rebase. The old production loader failed on the committed file. Read-only char-table comparison found all 29 balances identical to the wrapper's inner map (6,565z). Restored the flat canonical file without changing any balance. Added RED/GREEN tests and a strict compatibility path in `load_seed_zeny`: it accepts the legacy `{fleet_total, leg, zeny}` wrapper only when its keys and total match, while the tracked-file test still requires flat output and exact roster identity. Six focused tests, Ruff and Black passed; no runner or server changed.
+
+Corrected the leg-143 verdict's interpretation without altering its 3/4 score or numeric evidence: P=20 and S=18 prove same-window pickup/sale activity, not one item's drop-to-pickup-to-sale linkage; M=22 records monster drops, not actor-attributed kills. The 91 timeouts in response waves alone do not establish an internal server cause; the request-anchored leg-142 error census found 31 public-chat, 22 Heartbeat, eight other world-event, and one eventless nearby requests. These are associations, not causes. Server slot/queue telemetry during a live wave can test the hypothesis read-only; any relaunch still needs Otto's authorization.
+
 ## 2026-12-01 noon — leg-144 staged (Tue evening)
 
 schedule-leg144.json [[1,20.0,21.5]] all 29 (Tue 2026-12-01 20:00-21:30 Madrid;
