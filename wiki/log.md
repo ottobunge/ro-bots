@@ -17251,3 +17251,7 @@ LEG-143 staged `schedule-leg143.json` [[1,9.0,10.5]] all 29 (Tue 2026-12-01 09:0
 (2) close-write 19th; (3) knife watch PM14 (1,123z; purchaser-pooling still awaiting Otto); (4) decide error
 share reported as SECONDARY ONLY — the lane is server-side stall-wave, awaiting Otto's :8091 inspection call
 (no client-side bar). Fleet seed 6,307.
+
+## 2026-12-01 — leg-143 seed format repaired before launch
+
+The leg-142 rebase wrote `seed-zeny.json` as a metadata wrapper (`fleet_total`, `leg`, `zeny`), but `robots.playing.load_seed_zeny` requires a flat `{persona_id: integer_balance}` map. The production loader failed with `TypeError` on the nested dict. Flattened only the format, preserving all 29 per-persona balances exactly from the previous commit; verified loader output has 29 roster-matching keys and sums to the unchanged 6,307z. Future seed writers must call the production loader on their staged output before commit or launch. This is a preflight repair, not a leg-143 live result. The separate leg-142 picklog P and S counts show pickups and sales in-window but do not, without item/character/time correlation, prove a same-item drop-to-sale chain.
