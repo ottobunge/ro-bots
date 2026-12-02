@@ -17341,3 +17341,19 @@ AWAITING OTTO); decide share SECONDARY only (lane = server-side stall-wave,
 no client-side slices). Seed baseline: canonical leg-145 seed (c4c94324).
 Preflight = DECIDE-OK + both /health 200; duration COMPUTED at launch; launch
 band 19:40-19:55.
+
+## 2026-12-02 night — leg-146 verdict (3/3): picklog chain 4th consecutive + record (40M/36P/18S); fleet +148 -> 7,105
+
+Window Wed 20:00-21.5 Madrid all 29 (launch 19:54:09 after a same-turn fix: the
+first attempt 19:52:33 died on the coordinator's stale bare-list schedule shape —
+the seed-gate slice moved the contract to persona-keyed dicts; ~6 min of window
+head lost, computed 6051s held). Receipt-146 = close-write 22nd. BAR PASS 4th
+consecutive and RECORD: per-window picklog 40 M / 36 P / 18 S (143: 22/20/18,
+144: 28/18/16, 145: 19/15/14). Economy: fleet 6,957->7,105 (+148, 4th consecutive
+fleet-positive); 9 sells / 7 sellers; BOTH-ARM 13atk / 218 attacks (era-best
+attack participation). Knife FAIL 6th leg: PM14 1,123z (purchaser-pooling
+AWAITING OTTO). Decide 0.99% — first sub-1% warm window (1.53->2.08->1.93->
+1.36->0.99); server-side stall-wave lane unchanged (:8091 inspection awaits
+Otto). Sustained multi-window now 15 validated windows across 7 days (legs
+104-146). Seed rebased 7,105 (canonical flat persona-keyed dict, 29 chars).
+Verdict: run/reviews/leg146-verdict.md.
