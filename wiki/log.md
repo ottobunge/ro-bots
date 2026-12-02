@@ -17311,3 +17311,16 @@ launch mine ~08:4x, computed-duration law). BARS: (1) picklog chain P>0 AND S>0
 (third consecutive decisive window); (2) close-write 21st; (3) knife watch PM14
 (purchaser-pooling still Otto's call); (4) decide share secondary only.
 Baseline seed 6,688.
+
+## 2026-12-02 morning — leg-145 verdict (2/3): picklog chain 3rd consecutive; fleet +269 (2nd-best haul)
+
+Window Wed 09:00-10.5 Madrid all 29 (launch 08:50:48, computed 6252s, receipt-145 =
+close-write 21st). BAR PASS 3rd consecutive: per-window picklog = 19 M / 15 P / 14 S
+— the drop->pickup->sell chain is an ESTABLISHED property (143+144+145 all decisive).
+Economy: fleet 6,688->6,957 (+269, 2nd-best; leg-136 +645 remains record); 8 zenylog
+sells / 2 sellers (concentrated); BOTH-ARM 3atk/113 attacks, 2 sellers (floor met).
+Knife FAIL 5th leg: PM14 1,123z unchanged (purchaser-pooling AWAITING OTTO). Decide
+1.36% secondary — trending DOWN across legs (1.53->2.08->1.93->1.36 warm); lane
+remains server-side stall-wave (:8091 inspection awaits Otto). Sustained multi-window
+now 14 validated windows across 7 days (legs 104-145 chain). Seed rebased 6,957
+(29 chars). Verdict: run/reviews/leg145-verdict.md.
