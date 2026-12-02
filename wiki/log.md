@@ -17357,3 +17357,7 @@ AWAITING OTTO). Decide 0.99% — first sub-1% warm window (1.53->2.08->1.93->
 Otto). Sustained multi-window now 15 validated windows across 7 days (legs
 104-146). Seed rebased 7,105 (canonical flat persona-keyed dict, 29 chars).
 Verdict: run/reviews/leg146-verdict.md.
+
+## 2026-12-02 late — leg-146 receipt/evidence correction
+
+The first launch attempt at 19:52 failed the schedule parser, but the corrected runner started 19:54, SIX MINUTES BEFORE the 20:00 open; its native receipt spans the full scheduled 20:00–21:30 window and was sealed at 21:30:34. No window head was lost. The bar remains 3/3, with 40 M / 36 P / 18 S and a DB-backed +148z, but those aggregates establish pickup/sale activity rather than a linked item chain. They are the highest M/P among legs 143–146, not an era record (leg 138 had 47 M / 42 P). Thirteen attackers are not era-best (leg 138 had 25). Exact-window decide traces contain 4,183 successes and 42 errors = 4,225 attempts (0.99%), not 4,255; leg 136 already recorded 0.93%, so this is not a first sub-1% warm window. The flat 7,105z seed passed the tracked test without a post-hoc repair. PM14's no-sale funnel and server slot/queue attribution remain separate open proofs; no backend was touched.
