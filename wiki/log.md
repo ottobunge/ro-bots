@@ -17330,3 +17330,14 @@ now 14 validated windows across 7 days (legs 104-145 chain). Seed rebased 6,957
 The verdict again committed a `{fleet_total, leg, zeny}` seed rather than the canonical flat mapping: the tolerant runtime loader accepted it, but the tracked-file test failed. Read-only char-table comparison matched all 29 inner balances at 6,957z. Restored the flat shape without changing any balance; six focused seed tests passed. The rebase producer still needs to run that test AFTER writing, not only before launch.
 
 Corrected the verdict's interpretation, keeping its predeclared P>0/S>0 pass, 2/3 score, receipt and DB totals. Three windows of P/S rows establish repeated pickup/sale activity, not a linked same-item chain; M rows are drops, not kills. +269z was not the second-largest gain (earlier windows exceeded it). The exact Wed 08:00–09:30 UTC trace split is 3,804 successes + 53 errors = 3,857 attempts (1.37%), not 3,896 (1.36%); the quoted sequence is not monotonically decreasing. PM14's zero verified sale needs a same-agent funnel trace before purchaser-pooling can be called the sole knife blocker, and server-only timeout attribution still needs during-wave slot/queue correlation.
+
+## 2026-12-02 evening — leg-146 staged ([[2,20.0,21.5]] all 29)
+
+Wed evening 20:00-21:30 Madrid window, all 29 agents. Bars: (1) per-window
+picklog P>0 AND S>0 — 4th consecutive (chain canonicalized by c4c94324:
+M=monster-drop rows, P=pickup rows, S=sell-item rows); (2) close-write 22nd
+(streak 17->21 held through leg-145); (3) knife watch PM14 (purchaser-pooling
+AWAITING OTTO); decide share SECONDARY only (lane = server-side stall-wave,
+no client-side slices). Seed baseline: canonical leg-145 seed (c4c94324).
+Preflight = DECIDE-OK + both /health 200; duration COMPUTED at launch; launch
+band 19:40-19:55.
