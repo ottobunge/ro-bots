@@ -17361,3 +17361,14 @@ Verdict: run/reviews/leg146-verdict.md.
 ## 2026-12-02 late — leg-146 receipt/evidence correction
 
 The first launch attempt at 19:52 failed the schedule parser, but the corrected runner started 19:54, SIX MINUTES BEFORE the 20:00 open; its native receipt spans the full scheduled 20:00–21:30 window and was sealed at 21:30:34. No window head was lost. The bar remains 3/3, with 40 M / 36 P / 18 S and a DB-backed +148z, but those aggregates establish pickup/sale activity rather than a linked item chain. They are the highest M/P among legs 143–146, not an era record (leg 138 had 47 M / 42 P). Thirteen attackers are not era-best (leg 138 had 25). Exact-window decide traces contain 4,183 successes and 42 errors = 4,225 attempts (0.99%), not 4,255; leg 136 already recorded 0.93%, so this is not a first sub-1% warm window. The flat 7,105z seed passed the tracked test without a post-hoc repair. PM14's no-sale funnel and server slot/queue attribution remain separate open proofs; no backend was touched.
+
+## 2026-12-03 night — leg-147 staged ([[3,9.0,10.5]] all 29)
+
+Thu morning 09:00-10:30 Madrid window, all 29, persona-keyed schedule shape
+(staging law from leg-146: dict {persona_id: [[day,start,end]]}). Bars per the
+corrected leg-146 language (d8661a09): (1) per-window picklog activity P>0 AND
+S>0 — 5th consecutive; (2) close-write 23rd (streak 17->22 held); (3) knife
+watch PM14 (purchaser-pooling AWAITING OTTO); decide share SECONDARY only
+(server-side stall-wave, no client-side slices). Seed baseline 7,105 (29 chars,
+canonical flat dict). Preflight = DECIDE-OK + both /health 200; duration
+COMPUTED at launch; launch band 08:40-08:55.
