@@ -17391,3 +17391,14 @@ canonical flat dict). Verdict: run/reviews/leg147-verdict.md.
 ## 2026-12-03 midday — leg-147 evidence correction
 
 The 10:56 verdict's P>0/S>0 pass, 2/3 score, full-window receipt and DB-backed 7,105->7,310z (+205) stand. S=28 and 14 positive zenylog rows are maxima only in the 143–147 cohort: leg 138 had S=38 and 30 zenylog rows. The five consecutive fleet gains are +258, +123, +269, +148, +205 (143–147); the original sequence omitted leg 143 and inserted leg 142's +204. Exact scheduled-window traces show 4,226 successes + 78 errors = 4,304 decisions (1.81%), not 4,346 (1.79%). PM14 remains 1,123z with no purchase; its own sale-funnel trace is needed before calling purchaser-pooling the sole cause. Client-only timeout waves do not identify a server-internal fault. The flat 7,310z seed passed the tracked test without repair; no runner or backend changed.
+
+## 2026-12-03 evening — leg-148 staged ([[3,20.0,21.5]] all 29)
+
+Thu evening 20:00-21:30 Madrid window, all 29, persona-keyed schedule shape
+(staging law). Bars per the corrected claim-bounding convention (7d5e49fa):
+(1) per-window picklog activity P>0 AND S>0 — 6th consecutive (comparisons
+bounded to legs 143-147, leg-138 cited where relevant); (2) close-write 24th
+(streak 17->23 held); (3) knife watch PM14 (purchaser-pooling AWAITING
+OTTO); decide share SECONDARY only (server-side stall-wave, no client-side
+slices). Seed baseline 7,310 (29 chars). Preflight = DECIDE-OK + both
+/health 200; duration COMPUTED at launch; launch band 19:40-19:55.
