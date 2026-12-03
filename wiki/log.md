@@ -17421,3 +17421,10 @@ run/reviews/leg148-verdict.md.
 ## 2026-12-03 late — leg-148 evidence correction
 
 The leg-148 predeclared P>0/S>0 pass, 3/3 score, full-window native receipt and DB-backed 7,310->7,466z (+156) stand. Its 38 M / 29 P / 20 S was NOT the highest M/P among legs 143–148 (leg 146 had 40/36), and leg 138 was not an era-wide ceiling (leg 137 logged 55 M / 43 P / 44 S). Ten sellers tied leg 144 within the recent cohort, not a new widest spread. Exact-window decide traces contain 4,104 successes + 22 errors = 4,126 attempts (0.53%), not 4,167; the rate is lowest only among the checked 143–148 cohort. PM14's same-agent sale funnel remains untraced, and client-only timeout waves do not prove a server-internal cause. The flat 7,466z seed passes the tracked-file test; no runner or backend changed.
+
+## 2026-12-04 (Fri) 00:27 — leg-149 staged [[4,9.0,10.5]] all 29
+
+Persona-keyed dict (29 keys, assert len==29). Bars: picklog activity P>0
+AND S>0 (7th consecutive attempt), close-write 25th, knife watch (PM14
+1,123z, purchaser-pooling awaiting Otto), decide secondary (server-side
+stall-wave lane). Seed baseline 7,466. Launch band 08:40-08:55 Madrid.
