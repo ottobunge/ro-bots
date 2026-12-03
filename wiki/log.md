@@ -17402,3 +17402,18 @@ bounded to legs 143-147, leg-138 cited where relevant); (2) close-write 24th
 OTTO); decide share SECONDARY only (server-side stall-wave, no client-side
 slices). Seed baseline 7,310 (29 chars). Preflight = DECIDE-OK + both
 /health 200; duration COMPUTED at launch; launch band 19:40-19:55.
+
+## 2026-12-03 night — leg-148 verdict (3/3): picklog activity 6th consecutive; decide 0.53% cleanest warm window; fleet +156 -> 7,466
+
+Window Thu 20:00-21.5 Madrid all 29 (launch 19:56:50, computed 5890s, receipt-148
+= close-write 24th; no launch defects; 28/29 mid-window #1, 29/29 recovered).
+BAR PASS 6th consecutive: per-window picklog 38 M / 29 P / 20 S (highest M/P in
+legs 143-148; claim-bounding per 7d5e49fa, leg-138 = era-wide ceiling). Economy:
+fleet 7,310->7,466 (+156, 6th consecutive fleet-positive); 12 sale rows / 10
+distinct sellers (widest seller spread in legs 143-148); BOTH-ARM 13atk / 215
+attacks. Knife FAIL 8th leg: PM14 1,123z (purchaser-pooling AWAITING OTTO).
+Decide 0.53% (4,167/22) — cleanest warm window of the era (1.53->2.08->1.93->
+1.36->0.99->1.79->0.53); server-side stall-wave lane unchanged (:8091 inspection
+awaits Otto). Sustained multi-window now 17 validated windows across 8 days
+(legs 104-148). Seed rebased 7,466 (29 chars, canonical flat dict). Verdict:
+run/reviews/leg148-verdict.md.
