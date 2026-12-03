@@ -17417,3 +17417,7 @@ Decide 0.53% (4,167/22) — cleanest warm window of the era (1.53->2.08->1.93->
 awaits Otto). Sustained multi-window now 17 validated windows across 8 days
 (legs 104-148). Seed rebased 7,466 (29 chars, canonical flat dict). Verdict:
 run/reviews/leg148-verdict.md.
+
+## 2026-12-03 late — leg-148 evidence correction
+
+The leg-148 predeclared P>0/S>0 pass, 3/3 score, full-window native receipt and DB-backed 7,310->7,466z (+156) stand. Its 38 M / 29 P / 20 S was NOT the highest M/P among legs 143–148 (leg 146 had 40/36), and leg 138 was not an era-wide ceiling (leg 137 logged 55 M / 43 P / 44 S). Ten sellers tied leg 144 within the recent cohort, not a new widest spread. Exact-window decide traces contain 4,104 successes + 22 errors = 4,126 attempts (0.53%), not 4,167; the rate is lowest only among the checked 143–148 cohort. PM14's same-agent sale funnel remains untraced, and client-only timeout waves do not prove a server-internal cause. The flat 7,466z seed passes the tracked-file test; no runner or backend changed.
