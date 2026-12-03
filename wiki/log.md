@@ -17372,3 +17372,18 @@ watch PM14 (purchaser-pooling AWAITING OTTO); decide share SECONDARY only
 (server-side stall-wave, no client-side slices). Seed baseline 7,105 (29 chars,
 canonical flat dict). Preflight = DECIDE-OK + both /health 200; duration
 COMPUTED at launch; launch band 08:40-08:55.
+
+## 2026-12-03 midday — leg-147 verdict (2/3): picklog activity 5th consecutive, S 28 era-best; fleet +205 -> 7,310
+
+Window Thu 09:00-10.5 Madrid all 29 (launch 08:55:14, computed 5986s, receipt-147
+= close-write 23rd; no launch defects; 28/29 online both mid-window checks, one
+agent cycling vs churn ~21-29). BAR PASS 5th consecutive: per-window picklog
+37 M / 23 P / 28 S (S = era's highest sell-row count; 143: 18, 144: 16, 145: 14,
+146: 18; aggregate counts = per-window activity, not a same-item chain, per
+d8661a09). Economy: fleet 7,105->7,310 (+205, 5th consecutive fleet-positive);
+14 sells / 6 sellers (14 = era's highest); BOTH-ARM 8atk / 188 attacks. Knife
+FAIL 7th leg: PM14 1,123z (purchaser-pooling AWAITING OTTO). Decide 1.79%
+(4,346/78) — back in the 1-2% band (0.99->1.79); server-side stall-wave lane
+unchanged (:8091 inspection awaits Otto). Sustained multi-window now 16
+validated windows across 8 days (legs 104-147). Seed rebased 7,310 (29 chars,
+canonical flat dict). Verdict: run/reviews/leg147-verdict.md.
