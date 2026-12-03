@@ -17387,3 +17387,7 @@ FAIL 7th leg: PM14 1,123z (purchaser-pooling AWAITING OTTO). Decide 1.79%
 unchanged (:8091 inspection awaits Otto). Sustained multi-window now 16
 validated windows across 8 days (legs 104-147). Seed rebased 7,310 (29 chars,
 canonical flat dict). Verdict: run/reviews/leg147-verdict.md.
+
+## 2026-12-03 midday — leg-147 evidence correction
+
+The 10:56 verdict's P>0/S>0 pass, 2/3 score, full-window receipt and DB-backed 7,105->7,310z (+205) stand. S=28 and 14 positive zenylog rows are maxima only in the 143–147 cohort: leg 138 had S=38 and 30 zenylog rows. The five consecutive fleet gains are +258, +123, +269, +148, +205 (143–147); the original sequence omitted leg 143 and inserted leg 142's +204. Exact scheduled-window traces show 4,226 successes + 78 errors = 4,304 decisions (1.81%), not 4,346 (1.79%). PM14 remains 1,123z with no purchase; its own sale-funnel trace is needed before calling purchaser-pooling the sole cause. Client-only timeout waves do not identify a server-internal fault. The flat 7,310z seed passed the tracked test without repair; no runner or backend changed.
