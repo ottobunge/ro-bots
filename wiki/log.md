@@ -17428,3 +17428,19 @@ Persona-keyed dict (29 keys, assert len==29). Bars: picklog activity P>0
 AND S>0 (7th consecutive attempt), close-write 25th, knife watch (PM14
 1,123z, purchaser-pooling awaiting Otto), decide secondary (server-side
 stall-wave lane). Seed baseline 7,466. Launch band 08:40-08:55 Madrid.
+
+## 2026-12-04 (Fri) ~11:0x — leg-149 verdict (3/3): picklog 7th + FIRST LOOT ROWS; fleet +206 -> 7,672
+
+Window Fri 09:00-10.5 Madrid all 29 (launch 08:29 early launch-now law, computed
+7552s, receipt-149 = close-write 25th). BAR PASS 7th consecutive: per-window
+picklog 30 M / 24 P / 30 S / **4 L — first loot-type rows of the era** (legs
+143-148 had zero L; direct evidence for the drop->pickup hop leg-37 named
+unproven). S=30 highest within legs 143-149 (leg-138's 38 S = era-wide ceiling).
+Economy: fleet 7,466->7,672 (+206, 7th consecutive fleet-positive); 18 sale
+rows / 10 sellers; BOTH-ARM 24atk/196 attacks (attackers doubled vs leg-148).
+Knife FAIL 9th leg: PM14 1,123z (purchaser-pooling AWAITING OTTO). Decide
+2.50% (4,518/113) back above band, confound named: 29 TRANSPORT DOWN = one
+keepalive drop per agent at the window-open login wave (all recovered via
+ConnectBackoff, no flapping; legs 143-148 had 0). Sustained multi-window now
+18 validated windows across 9 days (legs 104-149). Seed rebased 7,672 (29
+chars, flat dict). Verdict: run/reviews/leg149-verdict.md.
