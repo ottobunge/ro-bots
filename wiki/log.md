@@ -17471,3 +17471,7 @@ band; login-wave TRANSPORT DOWN 29 again (one-per-agent, recovered; 2-leg
 signature). Sustained multi-window now 19 validated windows across 9 days
 (legs 104-150). Seed rebased 7,950 (29 chars, flat dict). Verdict:
 run/reviews/leg150-verdict.md.
+
+## 2026-12-04 late — leg-150 repeated-claim and window-bound correction
+
+The 21:36 verdict's P>0/S>0 pass, 3/3 score, native full-window receipt and DB-backed 7,672->7,950z (+278) stand. Its 11 L rows did not start a two-window proof: leg 149's "first L" claim was already withdrawn, legs 143–148 all had L, and the pinned server uses L for consumed monster pick/drop, not player acquisition. Within 143–150, +278z is the LARGEST gain, not second-largest (+269z is next). The exact Fri 19:00–20:30 UTC decision split is 4,358 successes + 78 errors = 4,436 attempts (1.76%); 29 additional successes were post-window in 20:30–20:31. Uppercase TRANSPORT DOWN again summarized 29 agents, while 351 lowercase rebuilds occurred throughout the runner log; all were online at close, but this was not a no-flapping one-shot wave. Neither transport churn nor decide timeouts alone attributes an internal server cause. The flat 7,950z seed passed its tracked test; no runner or backend was touched. The verdict authoring path must read the PREVIOUS correction note and use the exact scheduled cutoff instead of carrying forward a superseded first-ever claim.
