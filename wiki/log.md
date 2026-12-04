@@ -17475,3 +17475,10 @@ run/reviews/leg150-verdict.md.
 ## 2026-12-04 late — leg-150 repeated-claim and window-bound correction
 
 The 21:36 verdict's P>0/S>0 pass, 3/3 score, native full-window receipt and DB-backed 7,672->7,950z (+278) stand. Its 11 L rows did not start a two-window proof: leg 149's "first L" claim was already withdrawn, legs 143–148 all had L, and the pinned server uses L for consumed monster pick/drop, not player acquisition. Within 143–150, +278z is the LARGEST gain, not second-largest (+269z is next). The exact Fri 19:00–20:30 UTC decision split is 4,358 successes + 78 errors = 4,436 attempts (1.76%); 29 additional successes were post-window in 20:30–20:31. Uppercase TRANSPORT DOWN again summarized 29 agents, while 351 lowercase rebuilds occurred throughout the runner log; all were online at close, but this was not a no-flapping one-shot wave. Neither transport churn nor decide timeouts alone attributes an internal server cause. The flat 7,950z seed passed its tracked test; no runner or backend was touched. The verdict authoring path must read the PREVIOUS correction note and use the exact scheduled cutoff instead of carrying forward a superseded first-ever claim.
+
+## 2026-12-05 (Sat) 00:01 — leg-151 staged [[5,9.0,10.5]] all 29
+
+Persona-keyed dict (29 keys, assert len==29). Bars: picklog activity P>0
+AND S>0 (9th consecutive attempt), close-write 27th, knife watch (PM14
+1,123z, purchaser-pooling awaiting Otto), decide secondary. Seed baseline
+7,950. Launch band 08:40-08:55 Madrid.
