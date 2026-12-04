@@ -17444,3 +17444,7 @@ keepalive drop per agent at the window-open login wave (all recovered via
 ConnectBackoff, no flapping; legs 143-148 had 0). Sustained multi-window now
 18 validated windows across 9 days (legs 104-149). Seed rebased 7,672 (29
 chars, flat dict). Verdict: run/reviews/leg149-verdict.md.
+
+## 2026-12-04 midday — leg-149 window-bound and picklog correction
+
+The 11:00 verdict had used 09:31 UTC rather than the scheduled 09:30 UTC cutoff. The first post-window minute added 3 M, 2 P and 52 successful decide responses; exact-window DB picklog is 27 M / 22 P / 30 S / 4 L, and traces are 4,353 successes + 113 errors = 4,466 attempts (2.53%). The P>0/S>0 bar, 3/3 score, full native close-write and signed 7,466->7,672z (+206) reconciliation stand. L rows were NOT first-ever: read-only DB showed L in EVERY leg 143–148 (2, 35, 4, 30, 21, 18); rathena/src/map/log.cpp:79 maps L to consumed monster pick/drop, not player acquisition. The 29 uppercase TRANSPORT DOWN summaries occurred in every recent leg, while leg 149 logged 393 repeated rebuild schedules and closed with pop_0003_s00 offline; its churn is not a one-shot login wave or proof of a server-internal decide stall. The flat 7,672z seed passes the tracked test; no world or backend changed.
