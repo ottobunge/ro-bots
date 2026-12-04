@@ -17448,3 +17448,10 @@ chars, flat dict). Verdict: run/reviews/leg149-verdict.md.
 ## 2026-12-04 midday — leg-149 window-bound and picklog correction
 
 The 11:00 verdict had used 09:31 UTC rather than the scheduled 09:30 UTC cutoff. The first post-window minute added 3 M, 2 P and 52 successful decide responses; exact-window DB picklog is 27 M / 22 P / 30 S / 4 L, and traces are 4,353 successes + 113 errors = 4,466 attempts (2.53%). The P>0/S>0 bar, 3/3 score, full native close-write and signed 7,466->7,672z (+206) reconciliation stand. L rows were NOT first-ever: read-only DB showed L in EVERY leg 143–148 (2, 35, 4, 30, 21, 18); rathena/src/map/log.cpp:79 maps L to consumed monster pick/drop, not player acquisition. The 29 uppercase TRANSPORT DOWN summaries occurred in every recent leg, while leg 149 logged 393 repeated rebuild schedules and closed with pop_0003_s00 offline; its churn is not a one-shot login wave or proof of a server-internal decide stall. The flat 7,672z seed passes the tracked test; no world or backend changed.
+
+## 2026-12-04 (Fri) 19:0x — leg-150 staged [[4,20.0,21.5]] all 29
+
+Persona-keyed dict (29 keys, assert len==29). Bars: picklog activity P>0
+AND S>0 (8th consecutive attempt), close-write 26th, knife watch (PM14
+1,123z, purchaser-pooling awaiting Otto), decide secondary. Seed baseline
+7,672. Launch band 19:40-19:55 Madrid.
