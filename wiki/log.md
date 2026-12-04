@@ -17455,3 +17455,19 @@ Persona-keyed dict (29 keys, assert len==29). Bars: picklog activity P>0
 AND S>0 (8th consecutive attempt), close-write 26th, knife watch (PM14
 1,123z, purchaser-pooling awaiting Otto), decide secondary. Seed baseline
 7,672. Launch band 19:40-19:55 Madrid.
+
+## 2026-12-04 (Fri) ~21:5x — leg-150 verdict (3/3): picklog 8th; loot rows repeat (11 L); fleet +278 -> 7,950
+
+Window Fri 20:00-21.5 Madrid all 29 (launch 19:31:23 early, computed 7417s,
+receipt-150 = close-write 26th self-written at close; 13/29 at open ramp,
+29/29 at 20:31). BAR PASS 8th consecutive: per-window picklog 22 M / 19 P /
+20 S / **11 L — loot rows repeat leg-149's first-ever 4; drop->pickup
+evidence now 2-window running**. Economy: fleet 7,672->7,950 (+278, 8th
+consecutive fleet-positive; 2nd-largest delta within legs 143-150; leg-136
++645 = era record); 17 sale rows / 11 distinct sellers (new high within
+143-150); BOTH-ARM 18atk/156 attacks. Knife FAIL 10th leg: PM14 1,123z
+(purchaser-pooling AWAITING OTTO). Decide 1.75% (4,465/78) back in the 1-2%
+band; login-wave TRANSPORT DOWN 29 again (one-per-agent, recovered; 2-leg
+signature). Sustained multi-window now 19 validated windows across 9 days
+(legs 104-150). Seed rebased 7,950 (29 chars, flat dict). Verdict:
+run/reviews/leg150-verdict.md.
