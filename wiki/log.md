@@ -17498,3 +17498,7 @@ running the signature; Otto's :8091 inspection case strengthened).
 Sustained multi-window now 20 validated windows across 10 days (legs
 104-151). Seed rebased 8,148 (29 chars, flat dict). Verdict:
 run/reviews/leg151-verdict.md.
+
+## 2026-12-05 midday — leg-151 loot, timeout and online-continuity correction
+
+The verdict's predeclared P>0/S>0 activity pass, 3/3 score, native close-write and DB-backed 7,950->8,148z (+198) stand. L rows do NOT prove a newly sustained player drop-to-pickup path: the pinned rAthena logs consumed monster pick/drop as L, and all legs 143–148 had L (leg 144 had 35, above this leg's 27). Exact Sat 08:00–09:30 UTC decide traces contain 5,103 successes + 135 errors = 5,238 attempts (2.58%); the original denominator included 35 post-window successes. The 29 uppercase TRANSPORT DOWN lines were present in every recent leg, including low-error leg 148; leg 151 had 293 repeated rebuild schedules and two agents offline at receipt close (pop_0003_g00m00, pop_0069_g01m01), so neither one-shot recovery nor a server-internal cause follows. The 20-window roster claim must retain this close-state caveat. The flat 8,148z seed passes the tracked test; no world or backend changed. The verdict authoring path must consume the latest correction before repeating a novelty or causal claim.
