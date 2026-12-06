@@ -17509,3 +17509,18 @@ Window Sun 09:00-10.5 Madrid. Bars: picklog activity 10th consecutive,
 close-write 28th, BOTH-ARM floor, knife watch (PM14 1,123z, purchaser-
 pooling awaiting Otto); seed baseline 8,148; launch band 08:40-08:55,
 preflight DECIDE-OK + both backends 200 before launch.
+
+## 2026-12-06 (Sun) ~10:5x — leg-152 verdict (3/3): picklog 10th; loot 4-window running (17 L); fleet +174 -> 8,322
+
+Window Sun 09:00-10.5 Madrid all 29 (launch 08:38:12, computed 7008s,
+receipt-152 = close-write 28th self-written, clean drain). BAR PASS 10th
+consecutive: per-window picklog 37 M / 32 P / 25 S / **17 L — loot
+evidence 4->11->27->17 across legs 149-152, drop->pickup hop 4-window
+running server-side proof**. Economy: fleet 8,148->8,322 (+174, 10th
+consecutive fleet-positive); 16 sale rows / 11 sellers; BOTH-ARM
+12atk/281 attacks. Knife FAIL 12th leg: PM14 1,123z (purchaser-pooling
+AWAITING OTTO). Decide 3.04% (5,065/154) above band — TD-wave shape
+again; 29 login-wave TRANSPORT DOWN (4th leg running the signature;
+Otto's :8091 inspection case 4-window strong). Sustained multi-window
+21 validated windows across 11 days (legs 104-152). Seed rebased 8,322
+(29 chars, flat dict). Verdict: run/reviews/leg152-verdict.md.
