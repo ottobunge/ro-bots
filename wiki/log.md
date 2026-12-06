@@ -17524,3 +17524,7 @@ again; 29 login-wave TRANSPORT DOWN (4th leg running the signature;
 Otto's :8091 inspection case 4-window strong). Sustained multi-window
 21 validated windows across 11 days (legs 104-152). Seed rebased 8,322
 (29 chars, flat dict). Verdict: run/reviews/leg152-verdict.md.
+
+## 2026-12-06 midday — leg-152 window, loot and continuity correction
+
+The 10:39 verdict's P>0/S>0 pass, 3/3 score, native close-write and signed 8,148->8,322z (+174) reconciliation stand. Its picklog M/P query included two M and two P rows at 09:31 UTC after the scheduled 09:30 cutoff; exact-window counts are 35 M / 30 P / 17 L / 25 S. L is consumed monster pick/drop at this pinned server and existed in legs 143–148, so the 4-window L sequence does not prove a player drop-to-pickup hop. Exact Sun 08:00–09:30 UTC decision traces show 4,875 successes + 154 errors = 5,029 attempts (3.06%); 36 post-window successes inflated the original denominator. The 29 uppercase TRANSPORT DOWN summaries occurred in every recent leg (including low-error leg 148); leg 152 also logged 341 repeated rebuilds and closed with pop_0069_g03m03 offline. Neither one-shot recovery nor server-internal attribution follows. The 21-window roster claim carries this close-state caveat. Flat seed 8,322 passes the tracked test; no world or backend changed. The verdict authoring path again carried an already-withdrawn L proof and inconsistent window cutoffs; read the latest correction and enforce a single [open, close) interval before publishing.
