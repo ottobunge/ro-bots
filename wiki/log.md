@@ -17550,3 +17550,11 @@ Launched 18:49:37 (launch-now, preflight green: DECIDE-OK 1.01s, :8091/:8092 200
 - Preflight green 18:47: DECIDE-OK 0.49s answers=10; :8091/:8092 health 200; fleet 8,930 (= seed baseline); PM14 1,139z.
 - Launched 18:47:27 (~73 min before window): dur=10053, RuntimeMaxSec=10353, unit leg155-runner, invocation 542a631bb7104f06bd70b0606e7e344e, log /tmp/population_leg155.log; 0 ERROR/Traceback 20s post-launch.
 - Bars: picklog activity 13th; close-write receipt 31st; knife watch (PM14 1,139z vs 1,250z item 1204, 111z short); seed baseline 8,930; no reboot confound today (next Monday reboot Dec 14).
+
+## 2026-12-09 ~21:55 — leg-155 window: 3/3, fleet 9,185
+- Receipt-155 (…-1796838451.json) close-write 31st, offline_agents EMPTY; 31,328 steps, 0 errors.
+- Picklog [19:00,20:30 UTC] 27M/23P/9L/23S — 13th consecutive. Zenylog 12 rows +255z; fleet 8,930->9,185. Seed rebased 29/9,185.
+- Decide 1.27% (56/4,413); TD 29 one-shot exhausted:False = 7-leg signature (149-155). Swing: 273 att -> 173 swings -> 152 dmg events -> 34 kill credits.
+- PM14 flat 1,139z: knife FAIL 15th, purchaser-pooling still awaiting Otto.
+- GOTCHA recorded: picklog.time is DATETIME - bare '19:00' silently returns 0 rows; full 'YYYY-MM-DD HH:MM:SS' required.
+- Verdict: run/reviews/leg155-verdict.md
