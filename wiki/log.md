@@ -17558,3 +17558,9 @@ Launched 18:49:37 (launch-now, preflight green: DECIDE-OK 1.01s, :8091/:8092 200
 - PM14 flat 1,139z: knife FAIL 15th, purchaser-pooling still awaiting Otto.
 - GOTCHA recorded: picklog.time is DATETIME - bare '19:00' silently returns 0 rows; full 'YYYY-MM-DD HH:MM:SS' required.
 - Verdict: run/reviews/leg155-verdict.md
+
+## 2026-12-10 ~18:48 — leg-156 staged + launched (launch-now)
+- schedule-leg156.json generated from leg-155's file (day 2->3), 29 personas all [[3,20.0,21.5]] (Thu weekday()=3 verified live).
+- Preflight green 18:48: DECIDE-OK 0.49s answers=10; :8091/:8092 health 200; fleet 9,185 (= seed baseline); PM14 1,139z (knife watch 15th fail stands).
+- Launched 18:48:20 (~72 min before window): dur=10000, RuntimeMaxSec=10300, unit leg156-runner, invocation 2e4d449a49824b07a03d51c2797b309e, log /tmp/population_leg156.log; 0 ERROR/Traceback 20s post-launch.
+- Bars: picklog activity 14th; close-write receipt 32nd; knife watch (PM14 1,139z vs 1,250z item 1204); seed baseline 9,185; no reboot confound today (next Monday reboot Dec 14).
