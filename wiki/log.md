@@ -17564,3 +17564,10 @@ Launched 18:49:37 (launch-now, preflight green: DECIDE-OK 1.01s, :8091/:8092 200
 - Preflight green 18:48: DECIDE-OK 0.49s answers=10; :8091/:8092 health 200; fleet 9,185 (= seed baseline); PM14 1,139z (knife watch 15th fail stands).
 - Launched 18:48:20 (~72 min before window): dur=10000, RuntimeMaxSec=10300, unit leg156-runner, invocation 2e4d449a49824b07a03d51c2797b309e, log /tmp/population_leg156.log; 0 ERROR/Traceback 20s post-launch.
 - Bars: picklog activity 14th; close-write receipt 32nd; knife watch (PM14 1,139z vs 1,250z item 1204); seed baseline 9,185; no reboot confound today (next Monday reboot Dec 14).
+
+## 2026-12-10 ~21:50 — leg-156 window: 3/3, fleet 9,367
+- Receipt-156 close-write 32nd self-written; 30,919 steps 0 errors. NEW CAVEAT: offline_agents ['pop_0069_g01m00'] - SoraSama22 flapped 15x through the window (scheduled rebuilds each time, online the whole mid-span, final drop at close unrecovered). Close-order artifact, not a crash.
+- Picklog 14th (31M/26P/12L/26S, FULL datetime bounds); zenylog 13 rows +182z; fleet 9,185 -> 9,367 (14th straight positive, 26 windows 104-156); seed asserted 29/9,367.
+- Decide 1.93% (92/4,759) in TD-wave band; TD = 8th leg of login-wave signature (149-156); g01m00 repeat-flap sub-signature to watch.
+- PM14 flat 1,139z - knife FAIL 16th (purchaser-pooling awaiting Otto).
+- Verdict: run/reviews/leg156-verdict.md.
