@@ -17571,3 +17571,8 @@ Launched 18:49:37 (launch-now, preflight green: DECIDE-OK 1.01s, :8091/:8092 200
 - Decide 1.93% (92/4,759) in TD-wave band; TD = 8th leg of login-wave signature (149-156); g01m00 repeat-flap sub-signature to watch.
 - PM14 flat 1,139z - knife FAIL 16th (purchaser-pooling awaiting Otto).
 - Verdict: run/reviews/leg156-verdict.md.
+
+## 2026-12-10 ~18:50 — leg-157 staged, launch BLOCKED: heavengraph GPU-0 corruption
+- schedule-leg157.json generated from leg-156's file (day 3->4), 29 personas all [[4,20.0,21.5]] (Fri weekday()=4 verified live).
+- Preflight FAIL: DECIDE-FAIL (server disconnected after 10.78s), :8091 health 000 while :8092 200. SSH probe: nvidia-smi "Unable to determine the device handle for GPU0: 0000:05:00.0: Unknown Error" - the chronic GPU-0 driver corruption (3rd recurrence after 2026-11-16, 2026-11-21). GPU-1 (RTX 8000, :8092 chat) healthy.
+- Per standing law: no targeted :8091 relaunch (it dies on ggml_cuda_init unknown error under GPU-0 corruption); root-side reset/reboot is Otto's. AWAITING OTTO before leg-157 launch (window 20:00-21:30 Fri at risk).
